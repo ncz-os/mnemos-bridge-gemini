@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] — 2026-11-27
+
+### Changed
+
+- The vendor SDK (`google-genai>=1.0`) is now an optional extra: `pip install 'mnemos-bridge-gemini[gemini]'`. The bridge no longer installs the SDK's dependency stack by default.
+
+
 ## [0.2.0] — 2026-05-05
 
 ### Migrated

@@ -7,7 +7,13 @@ import json
 from copy import copy, deepcopy
 from typing import Any, Mapping
 
-from google.genai import types
+try:
+    from google.genai import types
+except ImportError as exc:  # pragma: no cover - exercised by the missing-SDK test
+    raise ImportError(
+        "mnemos-bridge-gemini needs the Google GenAI SDK; install it with: "
+        "pip install 'mnemos-bridge-gemini[gemini]'"
+    ) from exc
 
 try:  # pragma: no cover - exercised only when mnemos-bridge-core is installed.
     from mnemos_bridge_core import McpClient, ResultRenderer, SchemaTranslator, ToolSchema
